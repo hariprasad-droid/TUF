@@ -1,0 +1,304 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TUF Dashboard" Width="1040" Height="680" MinWidth="840" MinHeight="540"
+        WindowStartupLocation="CenterScreen" Background="#0B0B0E" Foreground="#EDEDF0"
+        FontFamily="Inter, Segoe UI" FontSize="13" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Muted" Color="#9A99A3"/>
+    <Style x:Key="H1" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="26"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Sub" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="#9A99A3"/>
+      <Setter Property="Margin" Value="0,4,0,0"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#A9A8B2"/>
+    </Style>
+    <Style x:Key="Big" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="28"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,6,0,2"/>
+    </Style>
+    <Style x:Key="Small" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Foreground" Value="#9A99A3"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="#141418"/>
+      <Setter Property="BorderBrush" Value="#24242B"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="16"/>
+      <Setter Property="Padding" Value="18,16"/>
+      <Setter Property="Margin" Value="0,0,14,14"/>
+    </Style>
+    <Style x:Key="Nav" TargetType="Button">
+      <Setter Property="Foreground" Value="#C9C8D0"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bg" Background="Transparent" CornerRadius="10" Padding="14,10">
+              <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="#1A1A20"/></Trigger>
+              <Trigger Property="Tag" Value="on">
+                <Setter TargetName="Bg" Property="Background" Value="#24212F"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Pill" TargetType="Button">
+      <Setter Property="Foreground" Value="#16111F"/>
+      <Setter Property="Background" Value="#CFBFF8"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bg" Background="{TemplateBinding Background}" CornerRadius="15" Padding="14,6">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Opacity" Value=".85"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bg" Property="Opacity" Value=".7"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bg" Property="Opacity" Value=".45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Ghost" TargetType="Button" BasedOn="{StaticResource Pill}">
+      <Setter Property="Foreground" Value="#E3E2E8"/>
+      <Setter Property="Background" Value="#202027"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#0F0F13"/>
+      <Setter Property="Foreground" Value="#F1F1F3"/>
+      <Setter Property="BorderBrush" Value="#2C2C34"/>
+      <Setter Property="CaretBrush" Value="#DCCBFF"/>
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="PasswordBox">
+      <Setter Property="Background" Value="#0F0F13"/>
+      <Setter Property="Foreground" Value="#F1F1F3"/>
+      <Setter Property="BorderBrush" Value="#2C2C34"/>
+      <Setter Property="CaretBrush" Value="#DCCBFF"/>
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#E3E2E8"/>
+      <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#E3E2E8"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <Style TargetType="ListBox">
+      <Setter Property="Background" Value="#0F0F13"/>
+      <Setter Property="Foreground" Value="#E3E2E8"/>
+      <Setter Property="BorderBrush" Value="#2C2C34"/>
+    </Style>
+    <Style TargetType="ProgressBar">
+      <Setter Property="Height" Value="6"/>
+      <Setter Property="Maximum" Value="100"/>
+      <Setter Property="Background" Value="#26262C"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Margin" Value="0,10,0,0"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+    <Border Background="#0F0F13" BorderBrush="#1E1E24" BorderThickness="0,0,1,0">
+      <DockPanel Margin="14,22,14,18">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,26">
+          <Ellipse Width="36" Height="36">
+            <Ellipse.Fill>
+              <RadialGradientBrush Center=".30,.27" GradientOrigin=".22,.16" RadiusX=".86" RadiusY=".86">
+                <GradientStop Color="#ECFEFF" Offset="0"/><GradientStop Color="#94F3EF" Offset=".20"/>
+                <GradientStop Color="#4C98E0" Offset=".45"/><GradientStop Color="#6453BE" Offset=".70"/>
+                <GradientStop Color="#241935" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="TUF" FontSize="19" FontWeight="SemiBold"/>
+            <TextBlock Text="Dashboard" FontSize="11.5" Foreground="#9A99A3"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="10,0,0,0">
+          <Ellipse x:Name="AgentLamp" Width="7" Height="7" Fill="#75747B" Margin="0,0,8,0" VerticalAlignment="Center"/>
+          <TextBlock x:Name="AgentState" Text="Connecting…" Foreground="#9A99A3" FontSize="11.5" TextWrapping="Wrap" Width="170"/>
+        </StackPanel>
+        <StackPanel>
+          <Button x:Name="NavSystem" Style="{StaticResource Nav}" Content="System"/>
+          <Button x:Name="NavHistory" Style="{StaticResource Nav}" Content="History"/>
+          <Button x:Name="NavKeys" Style="{StaticResource Nav}" Content="API keys"/>
+          <Button x:Name="NavSettings" Style="{StaticResource Nav}" Content="Settings"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1">
+      <!-- System -->
+      <ScrollViewer x:Name="PanelSystem" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,26,18,24">
+          <TextBlock Text="System" Style="{StaticResource H1}"/>
+          <TextBlock Text="Live view of this PC and TUF's AI. Updates every 3 seconds." Style="{StaticResource Sub}"/>
+          <UniformGrid Columns="3" Margin="0,20,0,0">
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="CPU" Style="{StaticResource Label}"/>
+              <TextBlock x:Name="CpuValue" Text="—" Style="{StaticResource Big}"/>
+              <TextBlock x:Name="CpuDetail" Text="Processor load" Style="{StaticResource Small}"/>
+              <ProgressBar x:Name="CpuBar" Foreground="#8EE4CA"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Memory" Style="{StaticResource Label}"/>
+              <TextBlock x:Name="RamValue" Text="—" Style="{StaticResource Big}"/>
+              <TextBlock x:Name="RamDetail" Text="" Style="{StaticResource Small}"/>
+              <ProgressBar x:Name="RamBar" Foreground="#B6A3F2"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="GPU" Style="{StaticResource Label}"/>
+              <TextBlock x:Name="GpuValue" Text="—" Style="{StaticResource Big}"/>
+              <TextBlock x:Name="GpuDetail" Text="" Style="{StaticResource Small}"/>
+              <ProgressBar x:Name="GpuBar" Foreground="#7FC8F8"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Disk" Style="{StaticResource Label}"/>
+              <TextBlock x:Name="DiskValue" Text="—" Style="{StaticResource Big}"/>
+              <TextBlock x:Name="DiskDetail" Text="" Style="{StaticResource Small}"/>
+              <ProgressBar x:Name="DiskBar" Foreground="#F3C98B"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Battery" Style="{StaticResource Label}"/>
+              <TextBlock x:Name="BatteryValue" Text="—" Style="{StaticResource Big}"/>
+              <TextBlock x:Name="BatteryDetail" Text="" Style="{StaticResource Small}"/>
+              <ProgressBar x:Name="BatteryBar" Foreground="#9BE38E"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Up time" Style="{StaticResource Label}"/>
+              <TextBlock x:Name="UptimeValue" Text="—" Style="{StaticResource Big}"/>
+              <TextBlock x:Name="TaskState" Text="" Style="{StaticResource Small}"/>
+            </StackPanel></Border>
+          </UniformGrid>
+          <Border Style="{StaticResource Card}"><StackPanel>
+            <TextBlock Text="AI brain" Style="{StaticResource Label}"/>
+            <TextBlock x:Name="BrainName" Text="—" FontSize="20" FontWeight="SemiBold" Margin="0,6,0,0"/>
+            <TextBlock x:Name="BrainModel" Text="" Style="{StaticResource Small}" FontSize="13"/>
+            <TextBlock x:Name="BrainNote" Text="" Foreground="#F3C98B" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0"/>
+            <TextBlock x:Name="OllamaState" Text="" Style="{StaticResource Small}" Margin="0,12,0,0"/>
+            <TextBlock x:Name="LocalModels" Text="" FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+              <Button x:Name="FreeMemory" Style="{StaticResource Pill}" Content="Free memory now"/>
+              <TextBlock x:Name="FreeStatus" Text="Unloads TUF's AI model and closes TUF's browser. Your own apps are never closed." Style="{StaticResource Small}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </StackPanel></Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- History -->
+      <ScrollViewer x:Name="PanelHistory" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+        <StackPanel Margin="32,26,18,24">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+              <Button x:Name="HistoryRefresh" Style="{StaticResource Ghost}" Content="Refresh"/>
+              <Button x:Name="HistoryClear" Style="{StaticResource Ghost}" Content="Clear conversation"/>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="History" Style="{StaticResource H1}"/>
+              <TextBlock Text="Your recent conversation with TUF, and every action you allowed or declined." Style="{StaticResource Sub}"/>
+            </StackPanel>
+          </DockPanel>
+          <Grid Margin="0,20,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Conversation" Style="{StaticResource Label}" Margin="0,0,0,12"/>
+              <StackPanel x:Name="ChatList"/>
+            </StackPanel></Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}"><StackPanel>
+              <TextBlock Text="Recent actions" Style="{StaticResource Label}" Margin="0,0,0,12"/>
+              <StackPanel x:Name="ActionList"/>
+            </StackPanel></Border>
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- API keys -->
+      <ScrollViewer x:Name="PanelKeys" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+        <StackPanel Margin="32,26,32,24">
+          <TextBlock Text="API keys" Style="{StaticResource H1}"/>
+          <TextBlock Text="Paste up to two keys per service. Key 2 is used automatically when key 1 fails or runs out. Keys are saved only on this PC, and this page only shows their last four characters." Style="{StaticResource Sub}"/>
+          <TextBlock Text="With an online service, what TUF reads on your PC (window names, file text you ask about) goes to that service. Screenshots always stay on this PC." Style="{StaticResource Sub}" Foreground="#F3C98B"/>
+          <Border Style="{StaticResource Card}" Margin="0,18,0,14" Padding="18,12">
+            <DockPanel>
+              <TextBlock x:Name="KeysStatus" DockPanel.Dock="Right" Text="" Foreground="#8EE4CA" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="360"/>
+              <TextBlock x:Name="ActiveBrain" Text="" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+          </Border>
+          <StackPanel x:Name="ProviderList"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- Settings -->
+      <ScrollViewer x:Name="PanelSettings" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+        <StackPanel Margin="32,26,32,24" MaxWidth="760" HorizontalAlignment="Left">
+          <TextBlock Text="Settings" Style="{StaticResource H1}"/>
+          <TextBlock Text="New requests use these settings straight away." Style="{StaticResource Sub}"/>
+          <Border Style="{StaticResource Card}" Margin="0,20,0,14"><StackPanel>
+            <TextBlock Text="What TUF may do without asking" Style="{StaticResource Label}" Margin="0,0,0,12"/>
+            <RadioButton x:Name="SetFull" GroupName="Access" Content="Full access: everything, including PowerShell. Asks only before deleting files, overwriting a file, shutdown or restart"/>
+            <RadioButton x:Name="SetTrusted" GroupName="Access" Content="Trusted: apps, clicks, typing and browsing. Also asks before file changes, PowerShell and closing windows"/>
+            <RadioButton x:Name="SetAsk" GroupName="Access" Content="Ask before every action" Margin="0,0,0,14"/>
+            <CheckBox x:Name="SetAskScreen" Content="Ask before TUF looks at the screen"/>
+            <TextBlock Text="Ctrl+Alt+Q or pushing the mouse into the top-left corner always stops a task." Style="{StaticResource Small}"/>
+          </StackPanel></Border>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+            <TextBlock Text="Voice" Style="{StaticResource Label}" Margin="0,0,0,12"/>
+            <CheckBox x:Name="SetSpeak" Content="Read replies aloud when I use the mic" Margin="0"/>
+          </StackPanel></Border>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+            <TextBlock Text="Models on this PC" Style="{StaticResource Label}" Margin="0,0,0,12"/>
+            <CheckBox x:Name="SetLow" Content="Low memory mode: use the small fast model (qwen3.5:2b, 4-bit) once it is downloaded"/>
+            <TextBlock Text="The small model fits in the graphics card, so it barely uses normal RAM. Turn this off to use the bigger model below." Style="{StaticResource Small}" Margin="0,0,0,12"/>
+            <CheckBox x:Name="SetThink" Content="Think before acting (a few seconds slower, but small models check things instead of guessing)"/>
+            <TextBlock Text="Bigger local model (Ollama), used when low memory mode is off" Style="{StaticResource Small}"/>
+            <TextBox x:Name="SetModel" Margin="0,4,0,12"/>
+            <TextBlock Text="Vision model for looking at the screen (empty = first installed, e.g. qwen3-vl:4b)" Style="{StaticResource Small}"/>
+            <TextBox x:Name="SetVision" Margin="0,4,0,12"/>
+            <TextBlock Text="Keep the AI model in memory after a request, in minutes (0 = free the memory right away, lowest RAM)" Style="{StaticResource Small}"/>
+            <TextBox x:Name="SetKeep" Margin="0,4,0,12" Width="90" HorizontalAlignment="Left"/>
+            <TextBlock Text="Model working memory in tokens (2048-32768; smaller = less memory, 16384 recommended)" Style="{StaticResource Small}"/>
+            <TextBox x:Name="SetCtx" Margin="0,4,0,12" Width="90" HorizontalAlignment="Left"/>
+            <TextBlock Text="Most steps for one request (1-50)" Style="{StaticResource Small}"/>
+            <TextBox x:Name="SetSteps" Margin="0,4,0,0" Width="90" HorizontalAlignment="Left"/>
+          </StackPanel></Border>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="SetSave" Style="{StaticResource Pill}" Content="Save settings"/>
+            <Button x:Name="OpenData" Style="{StaticResource Ghost}" Content="Open TUF data folder"/>
+            <TextBlock x:Name="SetStatus" Text="" Foreground="#8EE4CA" VerticalAlignment="Center" Margin="6,0,0,0"/>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,22 @@
+# Build output
+build/
+dist/
+build-log.txt
+
+# Test logs and personal data from tools/
+tools/*log*.txt
+tools/history-backup.json
+tools/*.html
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Never commit keys or local data
+private/
+keys.json
+settings.json
+*.env
+*.log
